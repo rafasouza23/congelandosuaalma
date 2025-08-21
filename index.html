@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Loja Suprema do Frio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* CSS OTIMIZADO DO PRIMEIRO SITE */
+        :root {
+            --primary-blue: #00b4d8;
+            --secondary-blue: #0077b6;
+            --dark-blue: #03045e;
+            --light-blue: #caf0f8;
+            --background-color: #f0f8ff;
+            --font-title: 'Pacifico', cursive;
+            --font-header: 'Oswald', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            background-color: var(--background-color);
+            color: #333;
+        }
+
+        /* Estilo do Cabeçalho */
+        .header {
+            background: linear-gradient(to right, #89cff0, #add8e6);
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header .logo h1 {
+            margin: 0;
+            font-family: var(--font-title);
+            font-size: 2.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header .logo p {
+            margin: -5px 0 0 0;
+            font-family: var(--font-header);
+            font-size: 1.1em;
+            color: var(--dark-blue);
+        }
+
+        .cart-icon {
+            font-size: 2em;
+            cursor: pointer;
+            color: var(--dark-blue);
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.6em;
+            font-weight: bold;
+        }
+
+        /* Contêiner Principal */
+        .container {
+            padding: 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Título de Seção Colorido e Chamativo */
+        .section-title {
+            text-align: center;
+            font-family: var(--font-header);
+            font-size: 2.5em;
+            margin-top: 40px;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--dark-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Grid de Produtos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Card de Produto Individual */
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            font-family: var(--font-header);
+            font-size: 1.4em;
+            margin: 10px 0;
+            color: var(--dark-blue);
+        }
+
+        .product-card .price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+        }
+
+        .buy-button {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+
+        .buy-button:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        /* Estilo do Rodapé */
+        .footer {
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* ESTILOS DO CARRINHO DE COMPRAS */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%; /* Começa escondido */
+            width: 350px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -4px 0 10px rgba(0,0,0,0.1);
+            transition: right 0.4s ease-in-out;
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0; /* Aparece */
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            margin: 0;
+            font-family: var(--font-header);
+            color: var(--dark-blue);
+            font-size: 1.5em;
+        }
+
+        .close-cart-btn {
+            font-size: 1.8em;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: #888;
+        }
+
+        #cart-items {
+            list-style: none;
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        #cart-items li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        #cart-items .item-info {
+            flex-grow: 1;
+        }
+
+        #cart-items .item-info span {
+            display: block;
+        }
+        #cart-items .item-info .item-name {
+            font-weight: bold;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #ff4757;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .cart-footer button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .cart-footer button:hover {
+            opacity: 0.9;
+        }
+
+        .checkout-btn {
+            background-color: #2ecc71;
+            margin-bottom: 10px;
+        }
+
+        .clear-cart-btn {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1>Frio Polar</h1>
+            <p>Sua loja contra o superaquecimento</p>
+        </div>
+        <div class="cart-icon" id="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </header>
+
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <button class="close-cart-btn" id="close-cart-btn">&times;</button>
+        </div>
+        <ul id="cart-items">
+            </ul>
+        <div class="cart-footer">
+            <button class="checkout-btn" onclick="finalizePurchase()">Finalizar Compra</button>
+            <button class="clear-cart-btn" onclick="clearCart()">Tirar Itens do Carrinho</button>
+        </div>
+    </aside>
+
+    <main class="container">
+
+        <section id="climatizacao">
+            <h2 class="section-title">Congelando sua Alma</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://nivalmix.vteximg.com.br/arquivos/ids/246943-1000-1000/Nivalmix-Mini-Ventilador-Portatil-Mickey-Vermelho-com-Luz-Toyng-2462427-002-1.jpg?v=638664346801900000" alt="Ar Condicionado Portátil Pequeno">
+                    <div>
+                        <h3>Mini Ventinho do Mickey</h3>
+                        <p class="price">R$ 50,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Ar Condicionado Portátil', 50.00)">Comprar Agora</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/81r2JL+Ru5L._UF894,1000_QL80_.jpg" alt="Climatizador de Ar">
+                    <div>
+                        <h3>Ventilador</h3>
+                        <p class="price">R$ 300,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Climatizador de Ar', 300.00)">Comprar Agora</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://www.leveros.com.br/upload/produto/imagem/m_ar-condicionado-split-hw-lg-dual-inverter-voice-24-000-btus-r-32-s-frio-220v.jpg" alt="Ar Condicionado Split">
+                    <div>
+                        <h3>Ar Condicionado</h3>
+                        <p class="price">R$ 1300,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Ar Condicionado Split', 1300.00)">Comprar Agora</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="filmes">
+            <h2 class="section-title">Filmes para Assistir no Frio</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://br.web.img3.acsta.net/medias/nmedia/18/90/29/80/20109874.jpg" alt="Filme A Era do Gelo">
+                    <div>
+                        <h3>A Era do Gelo</h3>
+                        <p class="price">Aluguel: R$ 9,90</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Aluguel: A Era do Gelo', 9.90)">Alugar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://br.web.img3.acsta.net/c_310_420/pictures/210/461/21046189_20131002174340886.jpg" alt="Filme Frozen">
+                    <div>
+                        <h3>Frozen: Uma Aventura Congelante</h3>
+                        <p class="price">Aluguel: R$ 9,90</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Aluguel: Frozen', 9.90)">Alugar</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/M/MV5BMmM1ODg0MjktY2U3ZC00ZDc4LTkxMjAtMzljY2VkZmI3MmE5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Filme O Expresso do Amanhã">
+                    <div>
+                        <h3>O Expresso do Amanhã</h3>
+                        <p class="price">Aluguel: R$ 7,90</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Aluguel: O Expresso do Amanhã', 7.90)">Alugar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="diversao">
+            <h2 class="section-title">Diversão Refrescante</h2>
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://a-static.mlcdn.com.br/1500x1500/kit-2-pistola-de-agua-arminha-lanca-agua-brinquedo-piscina-aqua-comando/slipshop/2041adac-kit-2/18751e1b2a0f9ae706d816f291c706aa.jpeg" alt="Pistola de Água">
+                    <div>
+                        <h3>Pistola de Água</h3>
+                        <p class="price">R$ 10,00 (A Unidade)</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Pistola de Água', 10.00)">Comprar Agora</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://cdn.awsli.com.br/600x450/2437/2437567/produto/232087519/4875456406_1-tt25j004hu.png" alt="Piscina Inflável">
+                    <div>
+                        <h3>Piscina Infantil (200L)</h3>
+                        <p class="price">R$ 100,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Piscina Inflável', 100.00)">Comprar Agora</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://m.media-amazon.com/images/I/51uNBTNqoiL.jpg" alt="Boia de Flamingo">
+                    <div>
+                        <h3>Boia de Flamingo</h3>
+                        <p class="price">R$ 75,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Boia de Flamingo', 75.00)">Comprar Agora</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="guloseimas">
+            <h2 class="section-title">Guloseimas Geladas</h2>
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn92JJ4of43RoXEcUYs_Qo2vRhBtKGp-qDSw&s" alt="Picolé Artesanal">
+                    <div>
+                        <h3>Ticolé é Muito bom</h3>
+                        <p class="price">R$ 8,00 (A Unidade)</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Picolé Artesanal', 8.00)">Comprar Agora</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwTRdrjlvSa35Hb8XEYTbfrRUKiN336VMJtQ&s" alt="Açaí na Tigela">
+                    <div>
+                        <h3>Açaí na Tigela (500ml)</h3>
+                        <p class="price">R$ 25,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Açaí na Tigela', 25.00)">Comprar Agora</button>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://tedi-production.s3.amazonaws.com/cooking_recipes/food_description/d8522993dfc96d947a479d6630298b52e8bf4afe.png" alt="Milkshake Especial">
+                    <div>
+                        <h3>Milkshake Especial</h3>
+                        <p class="price">R$ 22,00</p>
+                    </div>
+                    <button class="buy-button" onclick="addToCart('Milkshake Especial', 22.00)">Comprar Agora</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Frio Polar - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // LÓGICA DO CARRINHO DE COMPRAS DO PRIMEIRO SITE
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartIcon = document.getElementById('cart-icon');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCount = document.getElementById('cart-count');
+
+        let cart = [];
+
+        // Abrir e fechar o carrinho
+        cartIcon.addEventListener('click', () => cartSidebar.classList.add('open'));
+        closeCartBtn.addEventListener('click', () => cartSidebar.classList.remove('open'));
+
+        // Função para adicionar item ao carrinho
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            cartSidebar.classList.add('open'); // Abre o carrinho ao adicionar
+        }
+
+        // Função para atualizar a exibição do carrinho
+        function updateCart() {
+            cartItemsContainer.innerHTML = ''; // Limpa a lista
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div class="item-info">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-price">R$ ${item.price.toFixed(2)}</span>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></button>
+                `;
+                cartItemsContainer.appendChild(li);
+            });
+            cartCount.textContent = cart.length;
+        }
+
+        // Função para remover um item
+        function removeItem(index) {
+            cart.splice(index, 1); // Remove o item do array
+            updateCart();
+        }
+        
+        // Função para "Finalizar Compra"
+        function finalizePurchase() {
+            if (cart.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+            alert("Compra finalizada com sucesso! (Isso é apenas uma demonstração)");
+            clearCart();
+        }
+
+        // Função para limpar o carrinho
+        function clearCart() {
+            cart = [];
+            updateCart();
+        }
+    </script>
+
+</body>
+</html>

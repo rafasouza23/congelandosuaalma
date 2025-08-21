@@ -1,0 +1,73 @@
+h1{
+    height: 20vh;
+    border: solid 2px black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(https://i.pinimg.com/736x/19/05/a1/1905a108d29f6d2530b253e1f01bb426.jpg);
+    font-size: 50px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+#pai{
+    width: 100%;
+    height: 80vh;
+    border: solid 2px black;
+    display: flex;
+    /*organizar eixo horizontal*/
+    justify-content: space-evenly;
+    /*eixo vertical*/
+    align-items: center ;
+}
+.filho{
+    border: solid 2px rgb(95, 186, 252);
+    width: 20%;
+    height: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* espaço entre itens */
+    gap: 2px;
+}
+.filho h2{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.filho p{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.filho img{
+    width: 40%;
+}
+.coisa{
+    width: 100%;
+    height: 80vh;
+    border: solid 2px rgb(2, 144, 120);
+    display: flex;
+    /*organizar eixo horizontal*/
+    justify-content: space-evenly;
+    /*eixo vertical*/
+    align-items: center ;
+}
+.um{
+    border: solid 2px rgb(101, 7, 129);
+    width: 20%;
+    height: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* espaço entre itens */
+    gap: 2px;
+}
+.um h2{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.um p{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.um img{
+    width: 40%;
+}
